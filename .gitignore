@@ -1,0 +1,15 @@
+.DS_Store
+*.bak
+*.bak-*
+*.env
+*.token
+*.key
+*.pem
+*.keychain-db
+*.keychain-db.*
+logs/
+tmp/
+__pycache__/
+*.pyc
+node_modules/
+local-user-credential.json

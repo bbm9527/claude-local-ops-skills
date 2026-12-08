@@ -1,0 +1,51 @@
+{
+  "name": "claude-01@yourdomain.com",
+  "group_id": "0",
+  "proxyid": "",
+  "user_proxy_config": {
+    "proxy_soft": "other",
+    "proxy_type": "http",
+    "proxy_host": "127.0.0.1",
+    "proxy_port": "16181",
+    "proxy_user": "",
+    "proxy_password": ""
+  },
+  "platform": "claude.ai",
+  "username": "claude-01@yourdomain.com",
+  "profile_tag_ids": [],
+  "remark": "5h: 0% 重置: xh:ym\n7d: 0% 重置: xh:ym\n会员到期: YYYY-MM-DD HH:MM:SS",
+  "tabs": [
+    "https://www.browserscan.net/",
+    "https://browserleaks.com/",
+    "https://www.ip2location.com/demo",
+    "https://ping0.cc/",
+    "https://ip.net.coffee/claude/",
+    "https://ipinfo.cv/claude-ai-check"
+  ],
+  "launch_args": [
+    "--disable-quic",
+    "--disable-non-proxied-udp"
+  ],
+  "fingerprint_config": {
+    "browser_kernel_config": {
+      "type": "chrome",
+      "version": "153"
+    },
+    "random_ua": {
+      "ua_version": [
+        "153"
+      ],
+      "ua_system_version": [
+        "Mac OS X 26"
+      ]
+    },
+    "webgl": "2",
+    "webgl_config": {
+      "unmasked_vendor": "Google Inc. (Intel Inc.)",
+      "unmasked_renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel UHD Graphics 630, Unspecified Version)"
+    },
+    "hardware_concurrency": "8",
+    "webrtc": "disabled",
+    "automatic_timezone": "1"
+  }
+}

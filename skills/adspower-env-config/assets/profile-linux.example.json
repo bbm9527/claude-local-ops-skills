@@ -1,0 +1,43 @@
+{
+  "name": "claude-03@yourdomain.com (Linux)",
+  "group_id": "0",
+  "proxyid": "",
+  "user_proxy_config": {
+    "proxy_soft": "other",
+    "proxy_type": "http",
+    "proxy_host": "127.0.0.1",
+    "proxy_port": "16183",
+    "proxy_user": "",
+    "proxy_password": ""
+  },
+  "platform": "claude.ai",
+  "username": "claude-03@yourdomain.com",
+  "profile_tag_ids": [],
+  "remark": "5h: 0% 重置: xh:ym\n7d: 0% 重置: xh:ym\n会员到期: YYYY-MM-DD HH:MM:SS",
+  "tabs": [
+    "https://www.browserscan.net/",
+    "https://browserleaks.com/",
+    "https://www.ip2location.com/demo",
+    "https://ping0.cc/",
+    "https://ip.net.coffee/claude/",
+    "https://ipinfo.cv/claude-ai-check"
+  ],
+  "launch_args": [
+    "--disable-quic"
+  ],
+  "fingerprint_config": {
+    "browser_kernel_config": {
+      "type": "chrome",
+      "version": "150"
+    },
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36",
+    "webgl": "2",
+    "webgl_config": {
+      "unmasked_vendor": "Google Inc. (Google)",
+      "unmasked_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "hardware_concurrency": "16",
+    "webrtc": "disabled",
+    "automatic_timezone": "1"
+  }
+}

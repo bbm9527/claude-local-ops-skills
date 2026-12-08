@@ -1,0 +1,34 @@
+{
+  "_comment": "多账号 Claude Provider 配置示例（适用于 Paseo ~/.paseo/config.json 的 agents.providers 节点）",
+  "agents": {
+    "providers": {
+      "claude-same-user-example": {
+        "_note": "轻量方案：同 macOS 用户下通过不同 CLAUDE_CONFIG_DIR 隔离（注意：不提供内核级网络/钥匙串隔离）",
+        "extends": "claude",
+        "label": "Claude · account-a@yourdomain.com",
+        "description": "同用户多配置目录示例",
+        "env": {
+          "CLAUDE_CONFIG_DIR": "/Users/<admin_user>/.claude-2",
+          "CLAUDE_CODE_TMPDIR": "/Users/<admin_user>/.claude-2/tmp",
+          "TMPDIR": "/Users/<admin_user>/.claude-2/tmp",
+          "XDG_CACHE_HOME": "/Users/<admin_user>/.claude-2/cache/xdg",
+          "BROWSER": "/usr/bin/true"
+        },
+        "enabled": true
+      },
+      "claude-isolated-uid-example": {
+        "_note": "大并发硬隔离方案：通过固定启动器 sudo 切换到独立标准用户 claude_acct1，并套用 sandbox-exec + 独立 PF + 独立代理",
+        "extends": "claude",
+        "label": "Claude · account-b@yourdomain.com",
+        "description": "独立 macOS 用户 claude_acct1（UID 503，专属住宅出口与钥匙串）",
+        "command": [
+          "/Users/<admin_user>/.paseo/claude-isolated-acct1/provider-launch.zsh"
+        ],
+        "env": {
+          "CLAUDE_CONFIG_DIR": "/Users/claude_acct1/.claude"
+        },
+        "enabled": true
+      }
+    }
+  }
+}

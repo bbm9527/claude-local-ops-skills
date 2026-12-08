@@ -1,0 +1,50 @@
+;; network.sb.example — macOS sandbox-exec (Seatbelt) 文件 + 网络双隔离模板
+;; 部署前替换：
+;;   <ACCT_USER>        例如 claude_acct1
+;;   <OTHER_USER_1>     宿主机管理用户或其他隔离账号名（脚本动态枚举 /Users 下非 Shared 且非本账号的目录）
+;;   <ACCT_PROXY_PORT>  例如 19081
+;;   <LOCAL_MCP_PORT>   可选：如 6767；若无本机 MCP 例外则删除该条规则
+
+(version 1)
+(allow default)
+
+;; ==========================================================
+;; 1. 文件系统隔离：拒绝访问其他用户的 /Users/<user> 主目录
+;;    共享项目盘（如 /Volumes/data）与 /Users/Shared 按需保持可用
+;; ==========================================================
+(deny file-read* file-write*
+  (subpath "/Users/<OTHER_USER_1>")
+  (subpath "/Users/<OTHER_USER_2>"))
+
+;; 明确放行本账号主目录与共享开发工具链
+(allow file-read* file-write*
+  (subpath "/Users/<ACCT_USER>")
+  (subpath "/Volumes/data/Toolchains")
+  (subpath "/Users/Shared"))
+
+;; ==========================================================
+;; 2. 网络封堵：默认拒绝一切出站、入站和监听，仅放行专属回环代理端口
+;; ==========================================================
+(deny network*)
+
+;; 允许本机 Unix 域套接字（供钥匙串、日志及本机系统 IPC 使用）
+(allow network-outbound (local unix-socket))
+(allow network-inbound (local unix-socket))
+
+;; 仅允许连接到本账号专属本地代理端口（IPv4 TCP）
+(allow network-outbound
+  (remote tcp "localhost:<ACCT_PROXY_PORT>")
+  (remote tcp "127.0.0.1:<ACCT_PROXY_PORT>"))
+
+;; 可选：仅当接入本机统一编排 HTTP MCP 时保留这一条最小回环例外
+(allow network-outbound
+  (remote tcp "localhost:<LOCAL_MCP_PORT>")
+  (remote tcp "127.0.0.1:<LOCAL_MCP_PORT>"))
+
+;; ==========================================================
+;; 3. 精确系统 IPC 例外：钥匙串 + TLS 证书验证（修复 gh x509 OSStatus -26276）
+;; ==========================================================
+(allow mach-lookup
+  (global-name "com.apple.SecurityServer")
+  (global-name "com.apple.securityd.xpc")
+  (global-name "com.apple.trustd.agent"))

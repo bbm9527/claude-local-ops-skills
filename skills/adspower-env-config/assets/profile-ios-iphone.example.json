@@ -1,0 +1,48 @@
+{
+  "name": "claude-02@yourdomain.com (iOS)",
+  "group_id": "0",
+  "proxyid": "",
+  "user_proxy_config": {
+    "proxy_soft": "other",
+    "proxy_type": "http",
+    "proxy_host": "127.0.0.1",
+    "proxy_port": "16182",
+    "proxy_user": "",
+    "proxy_password": ""
+  },
+  "platform": "claude.ai",
+  "username": "claude-02@yourdomain.com",
+  "profile_tag_ids": [],
+  "remark": "5h: 0% 重置: xh:ym\n7d: 0% 重置: xh:ym\n会员到期: YYYY-MM-DD HH:MM:SS",
+  "tabs": [
+    "https://www.browserscan.net/",
+    "https://browserleaks.com/",
+    "https://www.ip2location.com/demo",
+    "https://ping0.cc/",
+    "https://ip.net.coffee/claude/",
+    "https://ipinfo.cv/claude-ai-check"
+  ],
+  "launch_args": [
+    "--window-size=402,874",
+    "--force-device-scale-factor=3",
+    "--touch-events=enabled",
+    "--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4",
+    "--disable-quic"
+  ],
+  "fingerprint_config": {
+    "browser_kernel_config": {
+      "type": "chrome",
+      "version": "153"
+    },
+    "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1",
+    "webgl": "2",
+    "webgl_config": {
+      "unmasked_vendor": "Apple Inc.",
+      "unmasked_renderer": "Apple GPU"
+    },
+    "hardware_concurrency": "6",
+    "screen_resolution": "1206_2622",
+    "webrtc": "disabled",
+    "automatic_timezone": "1"
+  }
+}
