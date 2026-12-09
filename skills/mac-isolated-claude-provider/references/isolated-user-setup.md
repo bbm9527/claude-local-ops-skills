@@ -9,7 +9,7 @@
 - **强隔离项**：每个账号拥有独立标准 UID、独立 `/Users/<acct>` 主目录、独立 `.claude` 配置与历史、独立专用钥匙串（`~/Library/Keychains/claude-<acct>.keychain-db`）、独立缓存（含 `~/Library/Caches/claude-cli-nodejs`）、独立进程时区 `TZ` 以及独立网络出口。
 - **可控共享项**：
   - 统一编排后台（如 Paseo）仍以管理员主用户运行，不为每个账号重复跑守护进程；
-  - 共享代码仓库盘（如 `/Volumes/data/Projects`）与共享工具链目录（`/Volumes/data/Toolchains`）默认向所有隔离账号开放；
+  - 共享代码仓库盘（如 `/Volumes/SharedDrive/Projects`）与共享工具链目录（`/Volumes/SharedDrive/Toolchains`）默认向所有隔离账号开放；
   - 彼此的 `/Users/<other_user>` 主目录通过目录权限 `0700` 与 `sandbox-exec` 双重阻断。
 - **诚实边界**：同一编排后台提供的 MCP 控制面仍共用；共享项目仓库中的项目级配置与文件变更自然由同项目成员共享。不宣称这是“完全不可互信的租户级安全边界”。
 
@@ -17,7 +17,7 @@
 
 ## 2. 创建标准用户与最小权限
 
-1. **创建非管理员标准用户**：通过系统设置或 `sysadminctl` 创建（例如 `claude_acct1`，UID 503），确认 `id claude_acct1` 不包含 `admin` 组。
+1. **创建非管理员标准用户**：通过系统设置或 `sysadminctl` 创建（例如 `claude_acct1`，UID 531），确认 `id claude_acct1` 不包含 `admin` 组。
 2. **收紧主目录权限**：主目录、`.claude`、`tmp`、`cache/xdg` 权限设为 `0700`；私密环境文件与钥匙串设为 `0600`。
 3. **配置 `projects` 双向继承 ACL**：如果编排后台需要恢复/分叉（fork）会话，给目标用户的 `.claude/projects` 赋予**后台用户和目标用户双方**的读写、追加、删除与继承 ACL（`file_inherit,directory_inherit`），避免后台 fork 出的会话文件无法被目标用户继续追加（报 `EACCES`）。
 4. **外置数据盘 Owners=Disabled 注意事项**：macOS 外置 SSD 默认关闭卷所有权（`Owners: Disabled`）时，仅靠普通 UID 权限无法阻挡跨目录访问，**必须保留外层 `sandbox-exec` 文件沙箱**；同时确认共享项目根目录不为 `0700`（应为 `0755`），防止标准用户无法遍历 `.git/worktrees`。
@@ -60,8 +60,8 @@
 
 ## 6. 共享开发工具链与共享 Git `worktree prune` 防误删
 
-### 6.1 共享 `/Volumes/data/Toolchains`
-- 将通用 CLI（`node`、`npm`、`pnpm`、`gh`、`rg`）安装到共享目录 `/Volumes/data/Toolchains`，各隔离用户在 `launch-as-user.zsh` 的 `PATH` 头部引入 `/Volumes/data/Toolchains/bin`，并在沙箱中放行该目录。
+### 6.1 共享 `/Volumes/SharedDrive/Toolchains`
+- 将通用 CLI（`node`、`npm`、`pnpm`、`gh`、`rg`）安装到共享目录 `/Volumes/SharedDrive/Toolchains`，各隔离用户在 `launch-as-user.zsh` 的 `PATH` 头部引入 `/Volumes/SharedDrive/Toolchains/bin`，并在沙箱中放行该目录。
 - **缓存与凭据仍按账号隔离**：npm/pnpm store（`PNPM_CONFIG_STORE_DIR`）、`GH_CONFIG_DIR` 和 GitHub keyring 均保存在各自 `HOME` 中，避免凭据串联。
 
 ### 6.2 共享 Git 仓库的 `worktree prune` 惨案

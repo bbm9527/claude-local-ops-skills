@@ -20,7 +20,7 @@
         "_note": "大并发硬隔离方案：通过固定启动器 sudo 切换到独立标准用户 claude_acct1，并套用 sandbox-exec + 独立 PF + 独立代理",
         "extends": "claude",
         "label": "Claude · account-b@yourdomain.com",
-        "description": "独立 macOS 用户 claude_acct1（UID 503，专属住宅出口与钥匙串）",
+        "description": "独立 macOS 用户 claude_acct1（UID 531，专属住宅出口与钥匙串）",
         "command": [
           "/Users/<admin_user>/.paseo/claude-isolated-acct1/provider-launch.zsh"
         ],

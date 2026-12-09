@@ -114,7 +114,7 @@ AdsPower API 没有专门的 `iOS` 开关（`platform` 指的是目标网站域�
 
 ### 5.2 强烈建议：使用本地无认证回环代理（`127.0.0.1:<port>`）
 
-1. **避免直接填需要账密认证的远端代理**：实际测试中，AdsPower 直接填远端账密代理较容易出现 `ERR_PROXY_CONNECTION_FAILED`；把代理认证和路由交给本机 Surge / Mihomo，再通过 `http-listen = 127.0.0.1:1618x` + `IN-PORT` 规则映射到不同远端住宅出口，AdsPower 只需配置本地无认证 HTTP 代理 `127.0.0.1:1618x`，稳定性最高。
+1. **避免直接填需要账密认证的远端代理**：实际测试中，AdsPower 直接填远端账密代理较容易出现 `ERR_PROXY_CONNECTION_FAILED`；把代理认证和路由交给本机 Surge / Mihomo，再通过 `http-listen = 127.0.0.1:1808x` + `IN-PORT` 规则映射到不同远端住宅出口，AdsPower 只需配置本地无认证 HTTP 代理 `127.0.0.1:1808x`，稳定性最高。
 2. **避免直接 IP 连接自定义证书 TLS 代理**：如果远端代理需要用 IP + 自定义证书，AdsPower 自动定位/时区检测会因为校验不过证书而失效，全部退回默认时区（例如全部回退为 `America/New_York`，与洛杉矶/芝加哥实际出口矛盾）。通过本机 Surge 中转后，自动时区或显式钉住对应城市的 IANA 时区都能稳定生效。
 3. **WebRTC 与 QUIC**：始终禁用 WebRTC 公网 IP 泄漏，并配置禁用 QUIC / 非代理 UDP 出口，防止真实本地地址通过 UDP/STUN 泄漏。
 4. **内联代理与 `proxyid` 优先级**：通过 API 从托管代理改为自定义 `user_proxy_config` 时，必须同时把 `"proxyid": ""` 清空，否则托管 `proxyid` 会持续覆盖新配置。
@@ -149,7 +149,7 @@ AdsPower API 没有专门的 `iOS` 开关（`platform` 指的是目标网站域�
 | 3 | 信任默认 macOS 预置（Iris Pro + 4 核） | 老硬件配新系统不自洽，务必显式覆盖为 UHD 630 + 8 核 |
 | 4 | 在 Chrome 内核环境强行伪装 Safari UA | 会触发 BrowserScan `Different browser version (-5%)`，保持 Chrome UA |
 | 5 | `screen_resolution` 按 CSS 分辨率填 `1512_950` | 它是物理像素语义，2x 屏需填 `3024_1900` 或 `none` |
-| 6 | 直接在 AdsPower 里填需要认证的远端 TLS 代理 | 改为本机 Surge `http-listen` 无认证回环端口 `127.0.0.1:1618x` |
+| 6 | 直接在 AdsPower 里填需要认证的远端 TLS 代理 | 改为本机 Surge `http-listen` 无认证回环端口 `127.0.0.1:1808x` |
 | 7 | 手写自定义桌面 `ua` 精确对齐版本 | 易导致 UA-CH `uaFullVersion` 变成 `x.0.0.0`，桌面端优先用 `random_ua` |
 | 8 | 改自定义代理时忘了清空 `proxyid` | `proxyid` 优先级高于 `user_proxy_config`，必须显式置空 `""` |
 | 9 | 修改指纹配置后不重启浏览器直接测 | 指纹配置仅在关闭并重新打开该环境后生效 |

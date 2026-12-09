@@ -34,7 +34,7 @@ import tempfile
 import time
 
 DEFAULT_CRED_GLOB = os.path.expanduser("~/.paseo/*/local-user-credential.json")
-DEFAULT_KEYCHAIN_GLOB = "paseo-*.keychain-db"
+DEFAULT_KEYCHAIN_GLOB = "claude-*.keychain-db"
 
 FIX = {
     "keychain-mismatch": (
@@ -288,7 +288,7 @@ def main() -> int:
     parser.add_argument(
         "--keychain-glob",
         default=os.environ.get("ISOLATED_KEYCHAIN_GLOB", DEFAULT_KEYCHAIN_GLOB),
-        help="目标用户 ~/Library/Keychains/ 下的专用钥匙串文件名匹配模式（默认：paseo-*.keychain-db）",
+        help="目标用户 ~/Library/Keychains/ 下的专用钥匙串文件名匹配模式（默认：claude-*.keychain-db）",
     )
     parser.add_argument(
         "--inspect-backups",

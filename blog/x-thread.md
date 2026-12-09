@@ -45,7 +45,7 @@
 ### Tweet 4（多号使用分档 & Mac 极轻硬隔离 · 建议配图：`images/04-macos-uid-isolation.png`）
 
 拿到号之后本机怎么隔离？别一上来就瞎折腾，直接按并发分三档：
-1. 只用网页端 → 唯一单号可用 **Ego Lite** / Chrome 多 Profile；**只要有多号还是推荐 AdsPower 指纹浏览器**（揭秘个大坑：macOS 指纹锁死 x86，配宿主 Apple GPU 会直接扣分！必须配 2019 MBP 16" Intel UHD 630 才能拿 BrowserScan 100%）
+1. 只用网页端 → 唯一单号可用 **Ego Lite** / Chrome 独立 Profile（**同样记得把浏览器语言和时区调成与出口 IP 一致**，别挂美国 IP 露北京时间）；**只要有多号还是推荐 AdsPower 指纹浏览器**（揭秘个大坑：macOS 指纹锁死 x86，配宿主 Apple GPU 会直接扣分！必须配 2019 MBP 16" Intel UHD 630 才能拿 BrowserScan 100%）
 2. 本机开发、并发不大 → **Claude Cage**（省心免配置，多吃点内存）
 3. 本机重度大并发（同时跑十几个会话）→ **macOS 原生独立标准用户 UID 硬隔离**
 

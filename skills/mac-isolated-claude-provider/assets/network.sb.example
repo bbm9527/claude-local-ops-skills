@@ -3,14 +3,14 @@
 ;;   <ACCT_USER>        例如 claude_acct1
 ;;   <OTHER_USER_1>     宿主机管理用户或其他隔离账号名（脚本动态枚举 /Users 下非 Shared 且非本账号的目录）
 ;;   <ACCT_PROXY_PORT>  例如 19081
-;;   <LOCAL_MCP_PORT>   可选：如 6767；若无本机 MCP 例外则删除该条规则
+;;   <LOCAL_MCP_PORT>   可选：如 18765；若无本机 MCP 例外则删除该条规则
 
 (version 1)
 (allow default)
 
 ;; ==========================================================
 ;; 1. 文件系统隔离：拒绝访问其他用户的 /Users/<user> 主目录
-;;    共享项目盘（如 /Volumes/data）与 /Users/Shared 按需保持可用
+;;    共享项目盘（如 /Volumes/SharedDrive）与 /Users/Shared 按需保持可用
 ;; ==========================================================
 (deny file-read* file-write*
   (subpath "/Users/<OTHER_USER_1>")
@@ -19,7 +19,7 @@
 ;; 明确放行本账号主目录与共享开发工具链
 (allow file-read* file-write*
   (subpath "/Users/<ACCT_USER>")
-  (subpath "/Volumes/data/Toolchains")
+  (subpath "/Volumes/SharedDrive/Toolchains")
   (subpath "/Users/Shared"))
 
 ;; ==========================================================

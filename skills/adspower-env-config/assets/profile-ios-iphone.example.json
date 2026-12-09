@@ -6,7 +6,7 @@
     "proxy_soft": "other",
     "proxy_type": "http",
     "proxy_host": "127.0.0.1",
-    "proxy_port": "16182",
+    "proxy_port": "18082",
     "proxy_user": "",
     "proxy_password": ""
   },

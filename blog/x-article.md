@@ -20,7 +20,7 @@
 | **注册与付款的手机/网络** | **美版 iPhone + 美国实体卡国际漫游流量**直接注册付款（支持内置 eSIM 或淘宝小白卡） | 无漫游卡替代走**美国静态住宅 IP**（需改美区时区和英文；**实测基本仍会弹 KYC**） |
 | **怎么付美元订阅费** | **美区 Apple 订阅绑定 [Infini 虚拟信用卡](https://join.infini.money/personal/Zgllfmu)**（[Gate](https://www.gate.com/zh/referral/earn-together/invite/VFHDAASOAW?ref=VFHDAASOAW&ref_type=103&utm_cmp=rXJBDjtJ&activity_id=1796127766833) 支付宝买 U → 提进 Infini 消费美元） | **[Pockyt 美区礼品卡](https://shop.pockyt.io/goodsDetail/q79XhE5/App%20Store%20&%20iTunes%20USA/all)** 兑换充值（不用接触加密货币，但触发风控概率更高） |
 | **平时上 Claude 用的网络** | **[AaITR 静态家宽](https://www.aaitr.com/aff.php?aff=1192)** + 海外中转 + 系统防火墙防断网偷跑（撞公司内网 VPN 可不开 TUN） | **[RESIP 原生住宅](https://resip.net/?r=TVDGRY)**（国内可直连、不用另买中转机）；预算再紧选干净小众美国 VPS |
-| **电脑网页端防串号** | **多号强烈推荐 [AdsPower 指纹浏览器](https://www.adspower.net/share/KduG7e)**（为每个号配独立硬件指纹环境） | **唯一单号**直接用 **Ego Lite** 或 Chrome 新建独立用户配置（Profile） |
+| **电脑网页端防串号** | **多号强烈推荐 [AdsPower 指纹浏览器](https://www.adspower.net/share/KduG7e)**（为每个号配独立硬件指纹环境） | **唯一单号**用 **Ego Lite** 或 Chrome 独立用户配置（Profile），**并把浏览器语言/时区调成与出口 IP 一致** |
 | **电脑写代码用 Claude Code（进阶）** | **同时开十几个窗口首选**：**macOS 独立标准用户隔离**（内存开销极小、不用开整机 TUN） | **平时只开一两个窗口**：**[Claude Cage](https://claudecage.com/)** 开箱即用（省心、不用开整机 TUN） |
 
 > **一条极其关键的实测结论**：哪怕用干净的美国静态住宅 IP 注册和付款，**大概率还是会弹 KYC（扫护照+刷脸）**；**只有改用「美版 iPhone + 美国实体手机卡国际漫游流量」注册并付款后，才真正免掉了 KYC**。
@@ -104,7 +104,7 @@
 
 ```markdown
 请帮我在两台服务器上部署「海外中转 + 美国家宽落地」加密代理链路，并完成安全与出口验收（密钥不要打印到聊天输出）：
-1. 落地机（住宅 VPS）：严格禁止监听 80、443、8080、8443 端口；仅在非 Web 高位端口（如 31443/tcp+udp）用 sing-box/xray 开启 Shadowsocks-2022 (`2022-blake3-aes-128-gcm`)；配置持久化 iptables 仅放行「中转机公网 IP/32」的 22 与该高位端口，并提醒我在商家后台同步白名单。
+1. 落地机（住宅 VPS）：严格禁止监听 80、443、8080、8443 端口；仅在非 Web 高位端口（如 38443/tcp+udp）用 sing-box/xray 开启 Shadowsocks-2022 (`2022-blake3-aes-128-gcm`)；配置持久化 iptables 仅放行「中转机公网 IP/32」的 22 与该高位端口，并提醒我在商家后台同步白名单。
 2. 中转机（阿里云 ECS）：部署 sing-box，对外提供 HTTPS/VLESS 入口给本地客户端，出站经上述高位端口转发至住宅 VPS（若本机有透明代理，出站走直连网卡防环路）。
 3. 验收交付：落地机 ss -tulnp 核对未开 80/443/8080/8443；从中转入口 curl ipinfo.io 确认出口为住宅原生产商 IP；最后输出脱敏版 Surge / Clash 客户端导入片段。
 ```
@@ -127,7 +127,7 @@
 
 ### 3.1 只用网页版：1 个号用 Ego Lite，多号上指纹浏览器
 
-- **如果你只有一个 Claude 账号**：直接用 **Ego Lite**，或者在 Chrome 里单独建一个新用户（Profile）专门用来开 Claude，把 Cookie 和平时国内网站隔开即可，完全零门槛。
+- **如果你只有一个 Claude 账号**：直接用 **Ego Lite**，或者在 Chrome 里单独建一个新用户（Profile）专门用来开 Claude，把 Cookie 和平时国内网站隔开即可，完全零门槛。**⚠️ 但单号日常使用同样要把语言和时区调整到与出口 IP 一致**（例如代理出口在美国西岸，浏览器首选语言设为 `English (US)`、时区同步为对应美国城市并关闭 WebRTC 防漏，别挂着美国住宅 IP 却暴露中文界面 + 北京时间 `Asia/Shanghai`）；如果单号还会用终端跑 Claude Code，在终端设置对应城市的 `TZ` 环境变量即可对齐，不用改整台电脑的北京时间。
 - **只要有两个以上账号（或者之后要给电脑端做网页授权）**：强烈推荐上 **[AdsPower 指纹浏览器](https://www.adspower.net/share/KduG7e)**。它可以理解成给每个 Claude 账号各配一台独立的“虚拟小电脑”，连屏幕分辨率、显卡型号、时区、字体特征都隔离开，彻底杜绝网站认出“这几个号其实在同一台电脑上”而连坐封号。
 - **Mac 用户必避的一个隐蔽大坑**：AdsPower 在 macOS 下底层标识默认会写死成旧款 Intel 电脑，如果这时显卡顺手选了现在的 Apple M 芯片，体检网站一眼就看出自相矛盾、直接扣分！按实测验证过的「2019 款 Intel MacBook 配方」建环境，代理填本机 `127.0.0.1` 无密码端口，检测就能直接拿到 100% 满分。
 - 👉 **开箱即用**：我已经把自动建环境脚本 [`new-env.sh`](https://github.com/bbm9527/claude-local-ops-skills/blob/main/skills/adspower-env-config/scripts/new-env.sh) 和三端配置模板全放进了 **[`adspower-env-config` 工具包](https://github.com/bbm9527/claude-local-ops-skills/blob/main/skills/adspower-env-config/SKILL.md)**，AI 助手或照抄就能一分钟配好。
